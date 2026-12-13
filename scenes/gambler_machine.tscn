@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b02bnbpwodto7"]
+
+[ext_resource type="Script" uid="uid://bqc8obi8rrq3j" path="res://scripts/gambler_machine.gd" id="1_f6tw1"]
+[ext_resource type="PackedScene" uid="uid://c7x58psrpc3hl" path="res://scenes/gambler.tscn" id="3_ydi3r"]
+[ext_resource type="AudioStream" uid="uid://bu7gei6jv4tjl" path="res://audio/slotmachine.wav" id="4_gsjln"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(13, 12)
+
+[node name="gambler_machine" type="StaticBody2D" unique_id=1982500693]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_f6tw1")
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=142174671]
+position = Vector2(0.5, -6)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="gambler" parent="." unique_id=1688354546 instance=ExtResource("3_ydi3r")]
+visible = false
+
+[node name="gambling" type="AudioStreamPlayer2D" parent="." unique_id=1504150598]
+stream = ExtResource("4_gsjln")

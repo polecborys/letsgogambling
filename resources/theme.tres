@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3 uid="uid://bcudrou4f8285"]
+
+[ext_resource type="FontFile" uid="uid://baj5rhvn0xssi" path="res://resources/PixeloidMono.ttf" id="1_d4nwg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fcnqv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yf5fn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3gngh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d0u6y"]
+
+[resource]
+Button/colors/font_hover_color = Color(0.97, 0.82870334, 0.52379996, 1)
+Button/constants/h_separation = 0
+Button/font_sizes/font_size = 9
+Button/fonts/font = ExtResource("1_d4nwg")
+Button/styles/disabled = SubResource("StyleBoxEmpty_fcnqv")
+Button/styles/focus = SubResource("StyleBoxEmpty_g4v7s")
+Button/styles/hover = SubResource("StyleBoxEmpty_yf5fn")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_3gngh")
+Button/styles/normal = SubResource("StyleBoxEmpty_57qmd")
+Button/styles/pressed = SubResource("StyleBoxEmpty_d0u6y")
+Label/font_sizes/font_size = 9
+Label/fonts/font = ExtResource("1_d4nwg")
+RichTextLabel/font_sizes/normal_font_size = 9
+RichTextLabel/fonts/normal_font = ExtResource("1_d4nwg")

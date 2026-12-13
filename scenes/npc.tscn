@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://dia6kpfjcpgky"]
+
+[ext_resource type="Script" uid="uid://b18q61xjto726" path="res://scripts/npc.gd" id="1_abqhh"]
+[ext_resource type="Texture2D" uid="uid://dfchmomikemoy" path="res://sprites/atlas.png" id="1_nh2m4"]
+[ext_resource type="Theme" uid="uid://bcudrou4f8285" path="res://resources/theme.tres" id="3_rv78h"]
+[ext_resource type="Texture2D" uid="uid://5nv0i3aybavm" path="res://sprites/256x256 textures (1).png" id="4_7n8xq"]
+[ext_resource type="AudioStream" uid="uid://jqg58kl04b2l" path="res://audio/agro.wav" id="5_4wlns"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wlns"]
+atlas = ExtResource("1_nh2m4")
+region = Rect2(1, 17, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl2vt"]
+atlas = ExtResource("1_nh2m4")
+region = Rect2(6, 17, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwkja"]
+atlas = ExtResource("1_nh2m4")
+region = Rect2(11, 17, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tygy"]
+atlas = ExtResource("1_nh2m4")
+region = Rect2(16, 17, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sptji"]
+atlas = ExtResource("1_nh2m4")
+region = Rect2(21, 17, 4, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wlns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl2vt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwkja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tygy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sptji")
+}],
+"loop": 2,
+"name": &"def",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yf5fn"]
+points = PackedVector2Array(-3, 0, -3, -2, 32, -20, 40, 0, 32, 20, -3, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(4, 1)
+
+[node name="npc" type="CharacterBody2D" unique_id=1322235813]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_abqhh")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1141086347]
+y_sort_enabled = true
+position = Vector2(0, -1.5)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"def"
+
+[node name="vision" type="Area2D" parent="sprite" unique_id=1750259527]
+position = Vector2(0, 2)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sprite/vision" unique_id=895448293]
+position = Vector2(0, -2)
+shape = SubResource("ConvexPolygonShape2D_yf5fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=487905875]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="pickpocket" type="Label" parent="." unique_id=2010368968]
+visible = false
+z_index = 20
+offset_left = -6.0000005
+offset_top = -7.0
+offset_right = 114.0
+offset_bottom = 15.0
+scale = Vector2(0.1, 0.1)
+theme = ExtResource("3_rv78h")
+theme_override_font_sizes/font_size = 18
+text = "pickpocket"
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=223181758]
+position = Vector2(-1, -1)
+energy = 0.1
+texture = ExtResource("4_7n8xq")
+texture_scale = 0.1
+
+[node name="deagro_timer" type="Timer" parent="." unique_id=1987308909]
+wait_time = 7.0
+one_shot = true
+
+[node name="despawn_timer" type="Timer" parent="." unique_id=16102317]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[node name="agro" type="AudioStreamPlayer2D" parent="." unique_id=848261344]
+stream = ExtResource("5_4wlns")
+
+[node name="aim" type="Node2D" parent="." unique_id=1652787426]
+visible = false
+position = Vector2(0, -1)
+
+[node name="gun" type="Sprite2D" parent="aim" unique_id=1726497803]
+position = Vector2(1, 0)
+texture = ExtResource("1_nh2m4")
+region_enabled = true
+region_rect = Rect2(28, 18, 2, 3)
+
+[node name="barrel" type="Node2D" parent="aim" unique_id=2131950824]
+position = Vector2(2, 0)
+
+[node name="shoot" type="Timer" parent="." unique_id=1591988010]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="body_entered" from="sprite/vision" to="." method="_on_vision_body_entered"]
+[connection signal="body_exited" from="sprite/vision" to="." method="_on_vision_body_exited"]
+[connection signal="timeout" from="deagro_timer" to="." method="_on_deagro_timer_timeout"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]
+[connection signal="timeout" from="shoot" to="." method="_on_shoot_timeout"]

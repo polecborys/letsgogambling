@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://qvqv5oqhs2i5"]
+
+[ext_resource type="Script" uid="uid://bliuimqba6q7n" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://dfchmomikemoy" path="res://sprites/atlas.png" id="2_l5glv"]
+[ext_resource type="Texture2D" uid="uid://5nv0i3aybavm" path="res://sprites/256x256 textures (1).png" id="3_l5glv"]
+[ext_resource type="AudioStream" uid="uid://cxtb51xoh3e78" path="res://audio/shoot.wav" id="4_eoqba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1, 1)
+
+[sub_resource type="Curve" id="Curve_yf5fn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.59745765, 0.6548673), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_g4v7s"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[node name="bullet" type="Area2D" unique_id=1538292588]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_y25gk")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1381547638]
+texture = ExtResource("2_l5glv")
+region_enabled = true
+region_rect = Rect2(31, 19, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1277921572]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Timer" type="Timer" parent="." unique_id=1311936614]
+wait_time = 12.0
+autostart = true
+
+[node name="light" type="PointLight2D" parent="." unique_id=1322928666]
+energy = 0.2
+texture = ExtResource("3_l5glv")
+texture_scale = 0.03
+
+[node name="particles" type="CPUParticles2D" parent="." unique_id=1145486851]
+lifetime = 0.48
+emission_shape = 1
+emission_sphere_radius = 0.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.5
+angle_min = -720.0
+scale_amount_min = 0.4
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_yf5fn")
+color = Color(1, 0.6956667, 0.17000002, 1)
+color_ramp = SubResource("Gradient_g4v7s")
+
+[node name="shoot" type="AudioStreamPlayer2D" parent="." unique_id=1282180074]
+stream = ExtResource("4_eoqba")
+max_distance = 100.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

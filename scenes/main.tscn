@@ -1,0 +1,163 @@
+[gd_scene format=4 uid="uid://bqcl7m26vtv06"]
+
+[ext_resource type="Texture2D" uid="uid://dfchmomikemoy" path="res://sprites/atlas.png" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://cy8c0r2h4s7w6" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bba6p23ghnggh" path="res://scenes/player.tscn" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dmywfk40wcqxp" path="res://sprites/floor.png" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://b02bnbpwodto7" path="res://scenes/gambler_machine.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://br0vt557xfohj" path="res://scripts/camera.gd" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://c6l7qq8m13lma" path="res://sprites/512x512 textures (4).png" id="7_o6xl0"]
+[ext_resource type="Theme" uid="uid://bcudrou4f8285" path="res://resources/theme.tres" id="8_tipki"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
+texture = ExtResource("1_0wfyh")
+texture_region_size = Vector2i(8, 8)
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(8, 8)
+sources/0 = SubResource("TileSetAtlasSource_o6xl0")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
+normal = Vector2(2, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yf5fn"]
+distance = -64.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_57qmd"]
+normal = Vector2(0, 1)
+distance = 7.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d0u6y"]
+normal = Vector2(-1, 0)
+distance = -98.0
+
+[node name="main" type="Node2D" unique_id=660938645]
+y_sort_enabled = true
+script = ExtResource("1_sugp2")
+
+[node name="map" type="TileMapLayer" parent="." unique_id=448077726]
+z_index = -2
+position = Vector2(-2, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAAAAAEAAAADAAAAAAAAAAIAAAACAAAAAAAAAAMAAAAFAAAAAAAAAAQAAAACAAAAAAAAAAUAAAADAAAAAAAAAAYAAAAFAAAAAAAAAAcAAAADAAAAAAAAAAgAAAADAAAAAAAAAAkAAAAEAAAAAAABAAAAAAADAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAADAAAAAAABAAYAAAADAAAAAAABAAcAAAADAAAAAAABAAkAAAAEAAAAAAACAAAAAAAEAAAAAAACAAEAAAACAAAAAAACAAIAAAADAAAAAAACAAMAAAACAAAAAAACAAYAAAADAAAAAAACAAcAAAADAAAAAAACAAgAAAAFAAAAAAACAAkAAAAFAAAAAAADAAAAAAADAAAAAAADAAEAAAAEAAAAAAADAAIAAAAFAAAAAAADAAMAAAAEAAAAAAADAAQAAAAFAAAAAAADAAUAAAACAAAAAAADAAYAAAADAAAAAAADAAcAAAACAAAAAAADAAgAAAACAAAAAAADAAkAAAACAAAAAAAEAAAAAAAEAAAAAAAEAAEAAAACAAAAAAAEAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAQAAAAFAAAAAAAEAAUAAAADAAAAAAAEAAkAAAADAAAAAAAFAAAAAAADAAAAAAAFAAEAAAADAAAAAAAFAAIAAAAFAAAAAAAFAAMAAAADAAAAAAAFAAQAAAADAAAAAAAFAAUAAAADAAAAAAAFAAYAAAACAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAFAAAAAAAFAAkAAAAFAAAAAAAGAAAAAAACAAAAAAAGAAEAAAACAAAAAAAGAAIAAAADAAAAAAAGAAMAAAAFAAAAAAAGAAQAAAADAAAAAAAGAAUAAAAEAAAAAAAGAAYAAAACAAAAAAAGAAcAAAACAAAAAAAGAAgAAAAFAAAAAAAGAAkAAAACAAAAAAAHAAAAAAACAAAAAAAHAAEAAAACAAAAAAAHAAIAAAAFAAAAAAAHAAMAAAAFAAAAAAAHAAQAAAAFAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAACAAAAAAAHAAcAAAAFAAAAAAAHAAgAAAADAAAAAAAHAAkAAAACAAAAAAAIAAAAAAADAAAAAAAIAAEAAAADAAAAAAAIAAMAAAAFAAAAAAAIAAQAAAACAAAAAAAIAAUAAAAFAAAAAAAIAAYAAAAFAAAAAAAIAAcAAAADAAAAAAAIAAgAAAADAAAAAAAJAAAAAAAEAAAAAAAJAAEAAAACAAAAAAAJAAIAAAACAAAAAAAJAAMAAAAEAAAAAAAJAAQAAAAEAAAAAAAJAAYAAAADAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAACAAAAAAAJAAkAAAAEAAAAAAAKAAAAAAACAAAAAAAKAAEAAAADAAAAAAAKAAIAAAAEAAAAAAAKAAMAAAADAAAAAAAKAAQAAAAFAAAAAAAKAAcAAAADAAAAAAAKAAgAAAACAAAAAAAKAAkAAAADAAAAAAALAAAAAAAEAAAAAAALAAEAAAAFAAAAAAALAAIAAAADAAAAAAALAAMAAAAEAAAAAAALAAQAAAACAAAAAAALAAUAAAAEAAAAAAALAAYAAAACAAAAAAALAAcAAAADAAAAAAALAAgAAAACAAAAAAALAAkAAAACAAAAAAAMAAAAAAACAAAAAAAMAAEAAAADAAAAAAAMAAIAAAADAAAAAAAMAAMAAAACAAAAAAAMAAQAAAAFAAAAAAAMAAUAAAACAAAAAAAMAAYAAAADAAAAAAAMAAcAAAACAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAFAAAAAAANAAAAAAAFAAAAAAANAAEAAAAFAAAAAAANAAIAAAAFAAAAAAANAAMAAAAEAAAAAAANAAQAAAAEAAAAAAANAAUAAAACAAAAAAANAAYAAAAEAAAAAAANAAcAAAAFAAAAAAANAAgAAAADAAAAAAANAAkAAAADAAAAAAD/////AAADAAAAAAD//wAAAAACAAAAAAD//wEAAAACAAAAAAD//wIAAAACAAAAAAD//wMAAAACAAAAAAD//wQAAAAFAAAAAAD//wUAAAAEAAAAAAD//wYAAAAFAAAAAAD//wcAAAACAAAAAAD//wgAAAADAAAAAAAAAP//AAAFAAAAAAABAP//AAAFAAAAAAACAP//AAAEAAAAAAADAP//AAACAAAAAAAEAP//AAAFAAAAAAAFAP//AAAEAAAAAAAGAP//AAACAAAAAAAHAP//AAAFAAAAAAAIAP//AAADAAAAAAAJAP//AAADAAAAAAAKAP//AAAEAAAAAAALAP//AAAFAAAAAAAMAP//AAADAAAAAAANAP//AAAFAAAAAAD//wkAAAAEAAAAAAD//woAAAADAAAAAAAAAAoAAAAEAAAAAAABAAoAAAAFAAAAAAACAAoAAAACAAAAAAADAAoAAAADAAAAAAAEAAoAAAAFAAAAAAAFAAoAAAADAAAAAAAGAAoAAAADAAAAAAAHAAoAAAAEAAAAAAAIAAoAAAADAAAAAAAJAAoAAAADAAAAAAAKAAoAAAAFAAAAAAALAAoAAAADAAAAAAAMAAoAAAAEAAAAAAANAAoAAAADAAAAAAAJAAUAAAAFAAAAAAAKAAUAAAACAAAAAAAKAAYAAAADAAAAAAAIAAIAAAAFAAAAAAABAAQAAAAFAAAAAAABAAUAAAADAAAAAAACAAQAAAAEAAAAAAACAAUAAAACAAAAAAABAAgAAAACAAAAAAAEAAYAAAAFAAAAAAAEAAcAAAADAAAAAAAEAAgAAAACAAAAAAAIAAkAAAADAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="floor" type="Sprite2D" parent="." unique_id=24984246]
+z_index = -1
+position = Vector2(50, 40)
+texture = ExtResource("3_tbgi4")
+
+[node name="player" parent="." unique_id=46771603 instance=ExtResource("2_sugp2")]
+position = Vector2(50, 40)
+
+[node name="camera" type="Camera2D" parent="." unique_id=108828620]
+position = Vector2(50, 40)
+zoom = Vector2(10, 10)
+script = ExtResource("5_tefeu")
+
+[node name="Timer" type="Timer" parent="camera" unique_id=1039196897]
+wait_time = 0.00999999999999999
+one_shot = true
+
+[node name="spawn" type="Timer" parent="." unique_id=1608992152]
+autostart = true
+
+[node name="bounding_box" type="StaticBody2D" parent="." unique_id=1493542047]
+visible = false
+collision_layer = 16
+collision_mask = 0
+
+[node name="barrier1" type="CollisionShape2D" parent="bounding_box" unique_id=895829259]
+shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="barrier2" type="CollisionShape2D" parent="bounding_box" unique_id=1794676416]
+shape = SubResource("WorldBoundaryShape2D_yf5fn")
+
+[node name="barrier3" type="CollisionShape2D" parent="bounding_box" unique_id=1917172217]
+shape = SubResource("WorldBoundaryShape2D_57qmd")
+
+[node name="barrier4" type="CollisionShape2D" parent="bounding_box" unique_id=1717093929]
+shape = SubResource("WorldBoundaryShape2D_d0u6y")
+
+[node name="gambler_machine" parent="." unique_id=1982500693 instance=ExtResource("4_jyhfs")]
+position = Vector2(50, 16)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1917778143]
+color = Color(0.4465, 0.44728333, 0.47, 1)
+
+[node name="PointLight2D5" type="PointLight2D" parent="." unique_id=1976439990]
+position = Vector2(50, 40)
+energy = 0.3
+texture = ExtResource("7_o6xl0")
+texture_scale = 0.15
+
+[node name="endscreen" type="CanvasLayer" parent="." unique_id=214283964]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="endscreen" unique_id=1562973492]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(1408, 291)
+color = Color(0.12, 0.12, 0.12, 0.59607846)
+
+[node name="Label" type="Label" parent="endscreen" unique_id=33054483]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -152.0
+offset_right = 256.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_tipki")
+theme_override_font_sizes/font_size = 90
+text = "the end"
+horizontal_alignment = 1
+
+[node name="points" type="Label" parent="endscreen" unique_id=1077839091]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -40.0
+offset_right = 320.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(320, 72)
+theme = ExtResource("8_tipki")
+theme_override_font_sizes/font_size = 90
+text = "score: 0"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="endscreen" unique_id=505045669]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -160.0
+offset_right = 120.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("8_tipki")
+theme_override_font_sizes/font_size = 90
+action_mode = 0
+text = "menu"
+
+[connection signal="timeout" from="camera/Timer" to="camera" method="_on_timer_timeout"]
+[connection signal="timeout" from="spawn" to="." method="_on_spawn_timeout"]
+[connection signal="pressed" from="endscreen/Button" to="." method="_on_button_pressed"]
